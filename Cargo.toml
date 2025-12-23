@@ -1,0 +1,24 @@
+[package]
+name = "myapp"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+sqlx = { version = "0.8", features = ["runtime-tokio", "postgres", "uuid", "chrono"] }
+tokio = { version = "1", features = ["full"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+[dev-dependencies]
+testcontainers = "0.26"
+testcontainers-modules = { version = "0.14", features = ["postgres"] }
+
+[lib]
+name = "myapp"
+path = "src/lib.rs"
+
+[[bin]]
+name = "myapp"
+path = "src/main.rs"
